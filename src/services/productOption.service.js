@@ -4,7 +4,7 @@ import ProductOption from "../models/productOption.model.js";
 import ProductOptionValue from "../models/productOptionValue.model.js";
 import { httpError } from "../utils/httpError.js";
 
-const OPTION_TYPES = ["SELECT", "TEXT", "COLOR", "FILE"];
+const OPTION_TYPES = ["SELECT", "COLOR", "SIZE"];
 
 const ensureProduct = async (productId) => {
 

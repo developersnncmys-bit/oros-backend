@@ -16,7 +16,7 @@ import {
     parseJsonArray
 } from "../utils/sheet.js";
 
-const OPTION_TYPES = ["SELECT", "TEXT", "COLOR", "FILE"];
+const OPTION_TYPES = ["SELECT", "COLOR", "SIZE"];
 
 const TEMPLATE_COLUMNS = [
     "sku",

@@ -48,6 +48,45 @@ const productSchema = new mongoose.Schema(
             default: ""
         },
 
+        descriptionHeading: {
+            type: String,
+            trim: true,
+            default: "",
+            maxlength: 80
+        },
+
+        descriptionHeadingColor: {
+            type: String,
+            trim: true,
+            default: ""
+        },
+
+        descriptionColor: {
+            type: String,
+            trim: true,
+            default: ""
+        },
+
+        descriptionPoints: {
+            type: [
+                {
+                    _id: false,
+                    text: {
+                        type: String,
+                        trim: true,
+                        required: true,
+                        maxlength: 500
+                    },
+                    color: {
+                        type: String,
+                        trim: true,
+                        default: ""
+                    }
+                }
+            ],
+            default: []
+        },
+
         basePrice: {
             type: Number,
             required: true,
@@ -99,24 +138,40 @@ const productSchema = new mongoose.Schema(
         // picker on the PDP only shows colours that appear in some pair, and
         // the Secondary picker only shows colours paired with the selected
         // Primary. Pairs are treated as unordered: {A,B} === {B,A}.
-        allowedColorCombos: {
-            type: [
-                {
-                    _id: false,
-                    primary: {
-                        type: mongoose.Schema.Types.ObjectId,
-                        ref: "FilamentColor",
-                        required: true
-                    },
-                    secondary: {
-                        type: mongoose.Schema.Types.ObjectId,
-                        ref: "FilamentColor",
-                        required: true
-                    }
-                }
-            ],
-            default: []
-        },
+    
+allowedColorCombos: {
+    type: [
+        {
+            _id: false,
+
+            primaryPartName: {
+                type: String,
+                trim: true,
+                required: true
+            },
+
+            primary: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "FilamentColor",
+                required: true
+            },
+
+            secondaryPartName: {
+                type: String,
+                trim: true,
+                required: true
+            },
+
+            secondary: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "FilamentColor",
+                required: true
+            }
+        }
+    ],
+    default: []
+},
+
 
         minQty: {
             type: Number,

@@ -300,9 +300,11 @@ export const createProductService = async (data) => {
 export const getProductByIdService = async (id) => {
 
     const product = await Product.findById(id)
-        .populate("category", "name slug")
-        .populate("subcategory", "name slug")
-        .lean();
+    .populate("category", "name slug")
+    .populate("subcategory", "name slug")
+    .populate("allowedColorCombos.primary", "name")
+    .populate("allowedColorCombos.secondary", "name")
+    .lean();
 
     if (!product) {
         throw httpError(404, "Product not found");

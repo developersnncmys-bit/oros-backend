@@ -17,7 +17,7 @@ const productOptionSchema = new mongoose.Schema(
 
         type: {
             type: String,
-            enum: ["SELECT", "TEXT", "COLOR", "FILE"],
+            enum: ["SELECT", "COLOR", "SIZE"],
             required: true
         },
 
