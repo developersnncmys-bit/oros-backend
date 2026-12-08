@@ -153,7 +153,7 @@ allowedColorCombos: {
             primary: {
                 type: mongoose.Schema.Types.ObjectId,
                 ref: "FilamentColor",
-                required: true
+                default: null
             },
 
             secondaryPartName: {
@@ -165,7 +165,7 @@ allowedColorCombos: {
             secondary: {
                 type: mongoose.Schema.Types.ObjectId,
                 ref: "FilamentColor",
-                required: true
+                default: null
             }
         }
     ],
