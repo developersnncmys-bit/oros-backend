@@ -36,11 +36,6 @@ const productSchema = new mongoose.Schema(
             required: true
         },
 
-        shortDescription: {
-            type: String,
-            trim: true,
-            default: ""
-        },
 
         longDescription: {
             type: String,

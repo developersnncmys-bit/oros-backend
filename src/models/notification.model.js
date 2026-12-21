@@ -17,6 +17,7 @@ export const notificationSchema= new mongoose.Schema({
             "QUOTATION_CANCEL",
             "QUOTATION_MESSAGE",
             "QUOTATION_ACCEPTED",
+            "REVIEW_SUBMITTED",
         ],
         required:true
     },
