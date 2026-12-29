@@ -127,6 +127,15 @@ const productSchema = new mongoose.Schema(
             min: 0
         },
 
+        // Colour surcharge rank for products that have no Size option (e.g. swords,
+        // vases, chess sets). 1 = Small equivalent, 2 = Medium, 3 = Large.
+        // When null the storefront defaults to 1 (no scaling).
+        defaultColorSurchargeRank: {
+            type: Number,
+            default: null,
+            min: 1
+        },
+
         // Admin-defined whitelist of {primary, secondary} FilamentColor pairs
         // for this product. When empty and allowDualColor is true, every
         // combination is allowed (back-compat). When non-empty, the Primary
