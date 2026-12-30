@@ -127,6 +127,13 @@ const productSchema = new mongoose.Schema(
             min: 0
         },
 
+        // When true, the storefront disables the "Single colour" tab once the
+        // customer switches to "Two colours", preventing them from going back.
+        lockDualColor: {
+            type: Boolean,
+            default: false
+        },
+
         // Colour surcharge rank for products that have no Size option (e.g. swords,
         // vases, chess sets). 1 = Small equivalent, 2 = Medium, 3 = Large.
         // When null the storefront defaults to 1 (no scaling).
